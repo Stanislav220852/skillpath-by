@@ -1,0 +1,39 @@
+.title {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.searchBar {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.tags {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.tags span {
+  background: #e9ecef;
+  padding: 4px 8px;
+  border-radius: 4px;
+}

@@ -1,45 +1,55 @@
 import React, { useState } from 'react';
-import { QUIZ_QUESTIONS, BY_MARKET } from '../data/content';
-import Roadmap from '../components/Roadmap';
+import { QUIZ_QUESTIONS, PROFESSION_ROADMAPS } from '../data/content';
+import styles from './Quiz.module.css';
 
 const Quiz = () => {
   const [step, setStep] = useState(0);
-  const [results, setResults] = useState({ frontend: 0, backend: 0, qa: 0 });
-  const [finished, setFinished] = useState(false);
+  const [scores, setScores] = useState({ frontend: 0, backend: 0, qa: 0, mobile: 0, data: 0 });
+  const [isFinished, setIsFinished] = useState(false);
 
   const handleAnswer = (type) => {
-    setResults({ ...results, [type]: results[type] + 1 });
+    setScores({ ...scores, [type]: scores[type] + 1 });
     if (step < QUIZ_QUESTIONS.length - 1) {
       setStep(step + 1);
     } else {
-      setFinished(true);
+      setIsFinished(true);
     }
   };
 
-  if (finished) {
-    // Определяем профессию с макс. баллом
-    const finalProf = Object.keys(results).reduce((a, b) => results[a] > results[b] ? a : b);
-    const profData = BY_MARKET.find(p => p.name.toLowerCase().includes(finalProf));
+  if (isFinished) {
+    const resultType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+    const resultData = PROFESSION_ROADMAPS[resultType] || PROFESSION_ROADMAPS['frontend'];
 
     return (
-      <div className="result-area">
-        <h2>Твоя идеальная профессия: {profData?.name}</h2>
-        <p>Рекомендуемые ВУЗы: {profData?.university}</p>
-        <Roadmap steps={profData?.roadmap} />
+      <div className={styles.resultContainer}>
+        <h2>Твой результат: {resultData.title}</h2>
+        <p className={styles.desc}>{resultData.desc}</p>
+        <div className={styles.roadmap}>
+          <h3>Твой план обучения (Roadmap):</h3>
+          <ul>
+            {resultData.steps.map((s, i) => <li key={i}>{s}</li>)}
+          </ul>
+        </div>
+        <div className={styles.uni}>
+          <strong>Где учиться в РБ:</strong> {resultData.uni}
+        </div>
+        <button onClick={() => window.location.reload()} className={styles.retryBtn}>Пройти заново</button>
       </div>
     );
   }
 
   return (
-    <div className="quiz-card">
-      <h3>Вопрос {step + 1} из {QUIZ_QUESTIONS.length}</h3>
-      <p>{QUIZ_QUESTIONS[step].question}</p>
-      <div className="options">
+    <section className={styles.quizBox}>
+      <div className={styles.progress}>Вопрос {step + 1} из {QUIZ_QUESTIONS.length}</div>
+      <h2 className={styles.question}>{QUIZ_QUESTIONS[step].q}</h2>
+      <div className={styles.options}>
         {QUIZ_QUESTIONS[step].options.map((opt, i) => (
-          <button key={i} onClick={() => handleAnswer(opt.type)}>{opt.text}</button>
+          <button key={i} onClick={() => handleAnswer(opt.type)} className={styles.optBtn}>
+            {opt.t}
+          </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

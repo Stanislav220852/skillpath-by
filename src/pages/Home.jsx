@@ -1,27 +1,35 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import styles from './Home.module.css';
 
 const Home = () => {
   return (
-    <main>
+    <main className={styles.container}>
       {/* Hero Section */}
-      <section className="hero">
-        <h1>Проложи свой путь в IT Беларуси с SkillPath BY</h1>
-        <p>От профориентации до первого кода — всё в одном месте.</p>
-        <Link to="/quiz" className="btn-main">Пройти тест</Link>
+      <section className={styles.hero}>
+        <h1 className={styles.title}>SkillPath <span className={styles.highlight}>BY</span></h1>
+        <p className={styles.subtitle}>Твой персональный гид в мир IT технологий Республики Беларусь.</p>
+        <div className={styles.actions}>
+          <Link to="/quiz" className={styles.btnPrimary}>Найти свою профессию</Link>
+          <Link to="/academy" className={styles.btnSecondary}>Начать учиться</Link>
+        </div>
       </section>
 
-      {/* Patriotic Block */}
-      <section className="patriotic-section">
-        <h2>IT-сектор Республики Беларусь</h2>
-        <div className="grid">
-          <div className="info-card">
-            <h3>Парк Высоких Технологий (ПВТ)</h3>
-            <p>Уникальный налоговый режим, объединяющий более 1000 компаний.</p>
+      {/* Patriotic / IT in Belarus Block */}
+      <section className={styles.bySection}>
+        <h2 className={styles.sectionTitle}>IT-Беларусь: Нам есть чем гордиться</h2>
+        <div className={styles.features}>
+          <div className={styles.featureCard}>
+            <h3>ПВТ</h3>
+            <p>Парк Высоких Технологий — более 1000 компаний-резидентов и льготный режим для разработчиков.</p>
           </div>
-          <div className="info-card">
-            <h3>Сделано в РБ</h3>
-            <p>Viber, World of Tanks, MSQRD — продукты, покорившие мир.</p>
+          <div className={styles.featureCard}>
+            <h3>Мировые продукты</h3>
+            <p>Viber, World of Tanks (Wargaming), Flo и SayGames — созданы или имеют офисы разработки в Беларуси.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <h3>Образование</h3>
+            <p>БГУИР и БГУ входят в число лучших вузов мира по подготовке программистов.</p>
           </div>
         </div>
       </section>

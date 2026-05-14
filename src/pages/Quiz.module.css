@@ -1,0 +1,62 @@
+.quizBox {
+  max-width: 600px;
+  margin: 50px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.progress {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.question {
+  margin-bottom: 30px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.optBtn {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.optBtn:hover {
+  background: #f0f7ff;
+  border-color: #0056b3;
+}
+
+.resultContainer {
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 40px;
+}
+
+.roadmap {
+  text-align: left;
+  background: #fdfdfd;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.retryBtn {
+  background: #333;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+}

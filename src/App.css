@@ -1,38 +1,113 @@
-.App {
-  text-align: center;
+/* Глобальные настройки */
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-wrapper {
   display: flex;
   flex-direction: column;
+  min-height: 100vh; /* Растягивает на весь экран */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.main-header {
+  background: #ffffff;
+  padding: 15px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.logo a {
+  font-size: 24px;
+  font-weight: 800;
+  color: #333;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #ef3340; /* Красный цвет */
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover, .active-link {
+  color: #0056b3 !important;
+}
+
+/* Основной контент */
+.main-content {
+  flex: 1; /* Чтобы футер всегда был внизу */
+  padding-bottom: 50px;
+}
+
+/* Footer */
+.main-footer {
+  background: #212529;
   color: white;
+  padding: 40px 0 20px;
+  margin-top: 50px;
 }
 
-.App-link {
-  color: #61dafb;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  text-align: center;
+  border-top: 1px solid #444;
+  margin-top: 20px;
+  padding-top: 20px;
+  font-size: 12px;
+  color: #888;
+}
+
+/* Адаптивность для мобилок */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
   }
-  to {
-    transform: rotate(360deg);
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
 }
